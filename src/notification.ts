@@ -1,4 +1,5 @@
 import type { Plugin } from '@opencode-ai/plugin';
+import { execSync } from 'child_process';
 import { createLogger } from './logger.js';
 import {
   getRandomSoundPathFromFaction,
@@ -110,7 +111,7 @@ export const NotificationPlugin: Plugin = async (ctx) => {
       // No network downloads — just report availability
       return soundPath;
     } catch (error) {
-      log.error('Error ensuring sound available', { error });
+      log.error('Error ensuring sound available', { error: String(error) });
       return soundPath;
     }
   };
@@ -159,7 +160,7 @@ export const NotificationPlugin: Plugin = async (ctx) => {
           }
         } else if (process.platform === 'win32') {
           const escapedPath = soundPath.replace(/'/g, "''");
-          await $`powershell -c (New-Object Media.SoundPlayer '${escapedPath}').PlaySync()`;
+          execSync(`powershell -NoProfile -NonInteractive -Command "(New-Object Media.SoundPlayer '${escapedPath}').PlaySync()"`, { stdio: 'ignore', timeout: 10000 });
         }
       } else {
         // Play fallback sound if primary sound is missing
@@ -172,12 +173,12 @@ export const NotificationPlugin: Plugin = async (ctx) => {
           await $`canberra-gtk-play --id=message`;
         } else if (process.platform === 'win32') {
           log.warn('Primary sound not found, using system sound', { soundPath });
-          await $`powershell -c [System.Media.SystemSounds]::Asterisk.PlaySync()`;
+          execSync('powershell -NoProfile -NonInteractive -Command "[System.Media.SystemSounds]::Asterisk.PlaySync()"', { stdio: 'ignore', timeout: 5000 });
         }
         await showMissingSoundToast(filename);
       }
     } catch (error) {
-      log.error('Failed to play sound', { error, soundPath });
+      log.error('Failed to play sound', { error: String(error), soundPath });
     }
   };
 

@@ -14,8 +14,8 @@
  * // Returns: "orc_selected1.wav"
  * ```
  */
-export const extractFilename = (path: string): string => {
-  const parts = path.split('/');
+export const extractFilename = (filePath: string): string => {
+  const parts = filePath.split(/[/\\]/);
   return parts[parts.length - 1] || '';
 };
 
