@@ -158,7 +158,8 @@ export const NotificationPlugin: Plugin = async (ctx) => {
             await $`aplay ${soundPath}`;
           }
         } else if (process.platform === 'win32') {
-          log.warn('Windows sound playback not yet supported', { soundPath });
+          const escapedPath = soundPath.replace(/'/g, "''");
+          await $`powershell -c (New-Object Media.SoundPlayer '${escapedPath}').PlaySync()`;
         }
       } else {
         // Play fallback sound if primary sound is missing
@@ -170,7 +171,8 @@ export const NotificationPlugin: Plugin = async (ctx) => {
           log.warn('Primary sound not found, using system sound', { soundPath });
           await $`canberra-gtk-play --id=message`;
         } else if (process.platform === 'win32') {
-          log.warn('Windows sound playback not yet supported', { soundPath });
+          log.warn('Primary sound not found, using system sound', { soundPath });
+          await $`powershell -c [System.Media.SystemSounds]::Asterisk.PlaySync()`;
         }
         await showMissingSoundToast(filename);
       }

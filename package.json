@@ -1,7 +1,8 @@
 {
   "name": "@pantheon-ai/opencode-warcraft-notifications",
-  "version": "1.1.2",
-  "description": "Warcraft II notifications plugin for OpenCode with Alliance and Horde faction sounds",
+  "private": true,
+  "version": "1.1.3-windows",
+  "description": "Warcraft II notifications plugin for OpenCode with Alliance and Horde faction sounds (Windows fork)",
   "keywords": [
     "opencode",
     "plugin",
@@ -11,15 +12,16 @@
     "warcraft-ii",
     "warcraft2",
     "alliance",
-    "sounds"
+    "sounds",
+    "windows"
   ],
-  "homepage": "https://github.com/pantheon-org/opencode-warcraft-notifications#readme",
+  "homepage": "https://github.com/rorshopping/opencode-warcraft-notifications#readme",
   "bugs": {
-    "url": "https://github.com/pantheon-org/opencode-warcraft-notifications/issues"
+    "url": "https://github.com/rorshopping/opencode-warcraft-notifications/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/pantheon-org/opencode-warcraft-notifications.git"
+    "url": "git+https://github.com/rorshopping/opencode-warcraft-notifications.git"
   },
   "license": "MIT",
   "author": "thoroc <thomas.a.roche@gmail.com>",
