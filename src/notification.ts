@@ -160,7 +160,7 @@ export const NotificationPlugin: Plugin = async (ctx) => {
           }
         } else if (process.platform === 'win32') {
           const escapedPath = soundPath.replace(/'/g, "''");
-          execSync(`powershell -NoProfile -NonInteractive -Command "(New-Object Media.SoundPlayer '${escapedPath}').PlaySync()"`, { stdio: 'ignore', timeout: 10000 });
+          execSync(`powershell -NoProfile -NonInteractive -Command "(New-Object Media.SoundPlayer '${escapedPath}').Play()"`, { stdio: 'ignore', timeout: 5000 });
         }
       } else {
         // Play fallback sound if primary sound is missing
